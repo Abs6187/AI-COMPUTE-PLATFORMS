@@ -1,3 +1,25 @@
+# Virtual environments & caches
 **/.venv
-**/__pycache__
+**/.venv/
+**/.uv-cache/
+**/.cache/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter & Notebooks
+**/.ipynb_checkpoints/
+
+# Spark & Hadoop generated outputs/logs
+**/spark-warehouse/
+**/metastore_db/
+derby.log
+**/q3_error_output/
+*.crc
+_SUCCESS
+
+# OS & Editor files
 **/.DS_Store
+Thumbs.db
+.vscode/
+.env

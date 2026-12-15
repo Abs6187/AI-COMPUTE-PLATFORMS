@@ -1,0 +1,5 @@
+Apache Spark is fast, scalable, and easy to use!
+Hadoop MapReduce processes large datasets across clusters; Spark improves on MapReduce.
+Python with Hadoop Streaming: simple, clean, and effective.
+Spark RDDs use lineage graphs—fault tolerance without full RAM replication!
+Data engineers love PySpark, SQL, and streaming pipelines.
