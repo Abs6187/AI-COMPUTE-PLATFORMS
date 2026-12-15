@@ -1,0 +1,5 @@
+spark is fast
+spark uses memory
+hadoop uses disk
+hadoop is good
+hadoop is slower than spark
