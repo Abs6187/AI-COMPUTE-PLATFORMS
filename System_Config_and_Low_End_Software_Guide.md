@@ -73,6 +73,9 @@
 
 ## 4. Minimal Recommended Toolkit Summary
 
+<details>
+<summary>Show Minimal Recommended Toolkit Summary</summary>
+
 Install only these on **`D:\`** (plus lightweight CLIs) to cover **all 26 sessions** smoothly on your i3 / 16 GB / 97 GB free `D:` setup:
 
 1. **Editor:** VS Code (with Python & Jupyter extensions)
@@ -81,3 +84,5 @@ Install only these on **`D:\`** (plus lightweight CLIs) to cover **all 26 sessio
 4. **Containers & K8s:** WSL2 (Ubuntu moved to `D:\`) + Docker Engine (or Docker Desktop capped at 6 GB RAM) + `k3d` + `kubectl`
 5. **Streaming & DB (run on demand):** `apache/kafka` (KRaft mode) or `redpandadata/redpanda`, `postgres:16-alpine`, `httpd:alpine`, `nginx:alpine`, `jenkins/jenkins:lts-alpine`
 6. **Cloud & Deep Learning:** Google Colab (free GPU) + AWS / GCP / Azure free-tier accounts
+
+</details>
