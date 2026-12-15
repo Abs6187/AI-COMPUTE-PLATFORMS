@@ -25,9 +25,3 @@ AI-COMPUTE-PLATFORMS/
     └── workspace/                                     # Upstream Day 01 class exercises (ex01–ex06)
 ```
 
-*(Local runtime tools such as `.venv/`, `.uv-cache/`, `hadoop/bin/winutils.exe`, and `reference-books/` live one level up in `D:\ai-compute-labs\` and are excluded from Git.)*
-
-## Local Setup (Windows 11)
-- **Python Environment:** `D:\ai-compute-labs\.venv` (`pyspark==4.3.0`, `jupyterlab`, `pandas<3`, `polars`, `matplotlib`, `mrjob`)
-- **Java:** `JAVA_HOME = C:\Program Files\Java\jdk-22`
-- **Hadoop Winutils:** `HADOOP_HOME = D:\ai-compute-labs\hadoop`
