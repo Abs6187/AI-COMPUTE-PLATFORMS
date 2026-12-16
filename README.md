@@ -10,7 +10,7 @@ AI-COMPUTE-PLATFORMS/
 ├── 08_AI Compute Platforms, Applications & Trends.txt # Full module syllabus (Sessions 1–26)
 ├── System_Config_and_Low_End_Software_Guide.md        # PC specs & lightweight software guide
 ├── README.md                                          # Project overview & folder structure
-└── day-1/
+├── day-1/
     ├── Assignment/
     │   ├── Day_01_Assignment.pdf                      # Day 01 assignment brief
     │   └── solutions/
@@ -23,5 +23,7 @@ AI-COMPUTE-PLATFORMS/
     ├── Self-Study/
     │   └── Day_01_Reading_Material.pdf                # Day 01 reading material
     └── workspace/                                     # Upstream Day 01 class exercises (ex01–ex06)
+└── day-2/
+    └── workspace/                                     # Day 02 Pair RDD, broadcast, accumulator & DataFrame demos
 ```
 
