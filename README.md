@@ -1,6 +1,6 @@
 # AI Compute Platforms, Applications & Trends (PGCP-AI)
 
-![Day 1 Architecture: Hadoop MapReduce vs. Apache Spark Core](assets/day1_architecture.jpg)
+![Apache Spark Architecture Overview](day-1/Apache%20Spark%20Architecture%20Overview.png)
 
 Course labs, assignments, and setup notes for **C-DAC ACTS, Pune — PGCP-AI (August 2026)**, forked/extended from the upstream course repository [`vinod-kayartaya/AI-COMPUTE-PLATFORMS`](https://github.com/vinod-kayartaya/AI-COMPUTE-PLATFORMS).
 
@@ -12,9 +12,8 @@ AI-COMPUTE-PLATFORMS/
 ├── 08_AI Compute Platforms, Applications & Trends.txt # Full module syllabus (Sessions 1–26)
 ├── System_Config_and_Low_End_Software_Guide.md        # PC specs & lightweight software guide
 ├── README.md                                          # Project overview & folder structure
-├── assets/
-│   └── day1_architecture.jpg                          # Day 1 Hadoop vs Spark Core architecture diagram
 ├── day-1/
+│   ├── Apache Spark Architecture Overview.png         # Spark Core architecture overview diagram
 │   ├── Assignment/
 │   │   ├── Day_01_Assignment.pdf                      # Day 01 assignment brief
 │   │   └── solutions/
