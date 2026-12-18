@@ -37,6 +37,14 @@ AI-COMPUTE-PLATFORMS/
 │   ├── Self-Study/
 │   │   └── Day_02_Reading_Material.pdf                # Day 02 reading material
 │   └── workspace/                                     # Day 02 Pair RDD, broadcast & DataFrame demos
+├── day-3/
+│   ├── Assignment/
+│   │   ├── Day_03_Assignment.md                       # Day 03 Docker lab guide
+│   │   ├── Day_03_Assignment.pdf                      # Day 03 assignment brief
+│   │   └── solutions/
+│   │       └── Day_03_Assignment_Report.md            # Deliverables 1–7 verified outputs
+│   └── Self-Study/
+│       └── Day_03_Reading_Material.md                 # Day 03 reading material
 └── pyspark-workspace/                                 # Upstream Day 01 & Day 02 class exercises
 ```
 
