@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    image: day4-ex2-web:v1
+    container_name: day4_ex2_nginx
+    restart: unless-stopped
+    ports:
+      - "8082:80"
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: "0.5"

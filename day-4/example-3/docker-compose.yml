@@ -1,0 +1,13 @@
+services:
+  react-movie-browser:
+    build: .
+    image: day4-ex3-react-movie:v1
+    container_name: day4_ex3_react_movie
+    restart: unless-stopped
+    ports:
+      - "8083:80"
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: "0.5"
