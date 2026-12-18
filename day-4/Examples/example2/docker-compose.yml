@@ -1,0 +1,7 @@
+services:
+  mysite:
+    build: .
+    ports:
+      - "80:80"
+    container_name: mysite
+    restart: always
