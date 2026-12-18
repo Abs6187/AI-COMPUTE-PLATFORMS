@@ -1,0 +1,45 @@
+services:
+  mysql8:
+    image: "mysql:8"
+    container_name: mysql8server
+    ports: 
+      - "3306:3306"
+      - "33060:33060"
+    environment:
+      - MYSQL_ROOT_PASSWORD=Welcome#123
+      - MYSQL_DATABASE=wpdb
+      - MYSQL_USER=vinod
+      - MYSQL_PASSWORD=Vinod@123$
+    volumes:
+      - mysql-datafiles:/var/lib/mysql
+    restart: always
+
+  wordpress:
+    image: "wordpress:latest"
+    depends_on: 
+      - mysql8
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      - WORDPRESS_DB_HOST=mysql8
+      - WORDPRESS_DB_USER=vinod
+      - WORDPRESS_DB_PASSWORD=Vinod@123$
+      - WORDPRESS_DB_NAME=wpdb
+    volumes:
+      - wp_volume:/var/www/html
+ 
+  phpmyadmin:
+    image: "phpmyadmin:latest"
+    container_name: phpmyadmin
+    ports:
+      - "1234:80"
+    depends_on:
+      - mysql8
+    environment:
+      - PMA_ARBITRARY=1
+    restart: always
+
+volumes:
+  wp_volume:
+  mysql-datafiles: 
