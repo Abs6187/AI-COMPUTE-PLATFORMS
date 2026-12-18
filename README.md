@@ -45,6 +45,15 @@ AI-COMPUTE-PLATFORMS/
 │   │       └── Day_03_Assignment_Report.md            # Deliverables 1–7 verified outputs
 │   └── Self-Study/
 │       └── Day_03_Reading_Material.md                 # Day 03 reading material
+├── day-4/
+│   ├── Assignment/
+│   │   ├── Day_04_Assignment.pdf                      # Day 04 assignment brief
+│   │   └── solutions/
+│   │       └── Day_04_Assignment_Report.md            # Deliverables 1–4 verified outputs
+│   ├── Examples/                                      # Upstream Compose, custom NGINX & multi-stage React
+│   ├── Self-Study/
+│   │   └── Day_04_Reading_Material.pdf                # Day 04 reading material
+│   └── Day_04_Docker_Networking_Theory.pdf            # Docker Networking theory & architecture PDF
 └── pyspark-workspace/                                 # Upstream Day 01 & Day 02 class exercises
 ```
 
