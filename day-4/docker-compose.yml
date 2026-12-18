@@ -1,0 +1,26 @@
+services:
+  mysql8:
+    image: mysql:8
+    container_name: day4_mysql8
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-Welcome#123}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-cdac_ai}
+    volumes:
+      - mysql8_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pWelcome#123"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
+
+volumes:
+  mysql8_data:
+    driver: local
