@@ -13,13 +13,13 @@
 | **CPU** | 11th Gen Intel Core i3-1115G4 @ 3.00 GHz (2 Cores / 4 Threads) | Dual-core CPU — avoid running multiple heavy services simultaneously |
 | **RAM** | **15.65 GB Total** (`4.91 GB` Free at check time) | Sufficient for **one lab stack at a time** if browser/background apps are closed |
 | **GPU** | Intel UHD Graphics (`0.12 GB` reported VRAM) | Integrated GPU only (no NVIDIA CUDA) — use CPU PyTorch or Google Colab |
-| **Drive `C:`** | **45.47 GB Free** (`234.31 GB` Used) | Improved from `33.67 GB` after pruning unused Docker images/distros |
+| **Drive `C:`** | **43.24 GB Free** (`236.53 GB` Used) | Up from `33.67 GB` after cleanup; includes WSL `Ubuntu-24.04` JDK 21 & `~/.venv` |
 | **Drive `D:`** | **95.36 GB Free** (`99.95 GB` Used) | **Recommended** — stores repo, `.venv`, Spark/Hadoop files, and Day 5 data |
 
 ### Already Installed Tools
-- **Python:** `C:\Python313\python.exe` + `D:\ai-compute-labs\.venv` (PySpark `4.3.0`, `uv`)
-- **Java:** `C:\Program Files\Common Files\Oracle\Java\javapath\java.exe` (Java 22)
-- **Git:** `C:\Program Files\Git\cmd\git.exe`
+- **Python:** `C:\Python313\python.exe` + `D:\ai-compute-labs\.venv` (PySpark `4.3.0`, `uv`) + WSL `~/.venv` (`pyspark 4.3.0`, `pandas 3.1.2`, `pyarrow 26.0.1`)
+- **Java:** Windows Java 22 (`javapath\java.exe`) + WSL OpenJDK `21.0.13.1` (`JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64`)
+- **Git:** `C:\Program Files\Git\cmd\git.exe` + `push_all.ps1` (syncs `origin` + `abiads` via `C:\Users\conne\.git-credentials`)
 - **WSL 2:** `Ubuntu-24.04` (default, user `conne` in `docker` group) + `docker-desktop` (`C:\Users\conne\.wslconfig` capped at `4GB` RAM / `2` CPUs / `2GB` swap)
 - **Docker:** Docker Desktop `4.103.0` / Engine `29.10.2` (`overlayfs`) — `cdac-spark:4.3.0-python3` (`2.59 GB`) & `nginx:alpine` (`103 MB`)
 
@@ -97,4 +97,4 @@ Install only these on **`D:\`** (plus lightweight CLIs) to cover **all 26 sessio
 | **2026-12-16** | Lowered Day 02 Spark datasets (`50,000` / `20,000` rows, `local[2]`) | Prevents Windows Python worker socket resets & OOM |
 | **2026-12-17** | Created `C:\Users\conne\.wslconfig` (`memory=4GB`, `processors=2`, `swap=2GB`); installed & later uninstalled `SUSE.RancherDesktop`; installed `Docker.DockerDesktop` (`4.103.0` / Engine `29.10.2`); configured `MCP_DOCKER` (`ai_coding`) | Caps WSL2 VM to `~3.83 GiB` RAM; avoids Rancher/Docker duplication |
 | **2026-12-18** | Completed Day 03–04 Docker labs; pruned unused images (`wordpress`, `mysql:8`, `phpmyadmin`, `postgres:16-alpine`, custom builds), volumes, and build cache | Reclaimed **`2.836 GB`** (morning) + **`1.54 GB`** cache + **`~3.9 GB`** images/volumes (afternoon); kept `nginx:alpine` (`103 MB`) |
-| **2026-12-21** | Installed WSL2 `Ubuntu-24.04` (default, `conne` added to `docker` group); unregistered `rancher-desktop` & `rancher-desktop-data`; tuned `day-5/docker-compose.yaml` (`SPARK_WORKER_CORES=1`, `SPARK_WORKER_MEMORY=512m`) & built `cdac-spark:4.3.0-python3` | `C:` now **`45.47 GB` free**; `D:` **`95.36 GB` free**; active images: `cdac-spark:4.3.0-python3` (`2.59 GB`) + `nginx:alpine` (`103 MB`), build cache `2.586 GB` |
+| **2026-12-21** | Installed WSL2 `Ubuntu-24.04` (default, `conne` added to `docker` group), `openjdk-21-jdk-headless`, `python3-pip`, `python3-venv`, and WSL `~/.venv` (`pyspark==4.3.0`, `pandas`, `pyarrow`); unregistered `rancher-desktop` & `rancher-desktop-data`; tuned `day-5/docker-compose.yaml` (`1` core / `512m` per worker), built `cdac-spark:4.3.0-python3`, added `day-5/submit.sh` + `log4j2.properties`, verified Day 05 Q1–Q4, and added `push_all.ps1` + local Git credentials | `C:` **`43.24 GB` free** (`236.53 GB` used); `D:` **`95.36 GB` free**; active images: `cdac-spark:4.3.0-python3` (`2.59 GB`) + `nginx:alpine` (`103 MB`) |
