@@ -28,10 +28,18 @@ CONTAINER_SCRIPT="/tmp/spark-work/shared/$SCRIPT_NAME"
 EXEC_MEM="${2:-512m}"
 CORES="${3:-1}"
 
-# 1. Validate script exists in shared/
+# 1. Validate script exists in shared/ (auto-copy if found in day-5/ root)
+if [[ ! -f "$LOCAL_SCRIPT" && -f "$SCRIPT_DIR/$SCRIPT_NAME" ]]; then
+  echo "[INFO] Found $SCRIPT_NAME in $SCRIPT_DIR; copying to $SHARED_DIR..."
+  cp "$SCRIPT_DIR/$SCRIPT_NAME" "$LOCAL_SCRIPT"
+fi
+
 if [[ ! -f "$LOCAL_SCRIPT" ]]; then
   echo "[ERROR] Script not found: $LOCAL_SCRIPT"
-  echo "Place your PySpark script inside $SHARED_DIR so all Spark workers can access it."
+  echo "Fix with cp (in WSL):"
+  echo "  cp ./$SCRIPT_NAME ./shared/$SCRIPT_NAME"
+  echo "Or copy directly into container:"
+  echo "  docker cp ./$SCRIPT_NAME spark-master:/tmp/spark-work/shared/$SCRIPT_NAME"
   exit 1
 fi
 
@@ -89,10 +97,19 @@ cleanup_on_interrupt() {
 }
 trap cleanup_on_interrupt INT TERM
 
-# 7. Submit job to Spark Standalone cluster
+# 7. Submit job to Spark Standalone cluster (with quiet log4j2.properties if present)
+EXTRA_CONF=()
+if [[ -f "$SHARED_DIR/log4j2.properties" ]]; then
+  EXTRA_CONF+=(
+    --conf "spark.driver.extraJavaOptions=-Dlog4j2.configurationFile=file:/tmp/spark-work/shared/log4j2.properties"
+    --conf "spark.executor.extraJavaOptions=-Dlog4j2.configurationFile=file:/tmp/spark-work/shared/log4j2.properties"
+  )
+fi
+
 echo "[INFO] Submitting $SCRIPT_NAME (executor-memory=$EXEC_MEM, total-executor-cores=$CORES)..."
 docker exec "$MASTER_CONTAINER" /opt/spark/bin/spark-submit \
   --master "$MASTER_URL" \
   --executor-memory "$EXEC_MEM" \
   --total-executor-cores "$CORES" \
+  "${EXTRA_CONF[@]}" \
   "$CONTAINER_SCRIPT"
