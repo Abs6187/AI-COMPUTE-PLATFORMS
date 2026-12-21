@@ -20,9 +20,10 @@ if ($Message -ne "") {
 
 foreach ($remote in @("origin", "abiads")) {
     Write-Host "=== Pushing $Branch to $remote ===" -ForegroundColor Cyan
-    git -C $RepoDir push $remote $Branch
+    # 500 MB postBuffer prevents HTTP 411/400/413 errors when pushing large PDFs/assets
+    git -C $RepoDir -c http.postBuffer=524288000 push $remote $Branch
     if ($LASTEXITCODE -ne 0) {
-        Write-Error "Push to $remote failed (exit code $LASTEXITCODE)."
+        Write-Error "Push to $remote failed (exit code $LASTEXITCODE). Check network/credentials or HTTP 4xx limits."
         exit $LASTEXITCODE
     }
 }
