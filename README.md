@@ -23,8 +23,9 @@ AI-COMPUTE-PLATFORMS/
 │   │       ├── q2_input_1000.txt                      # Q2: 1,200-line sample dataset
 │   │       ├── q3_log_analytics.py                    # Q3: Log analytics with RDD transformations
 │   │       └── server.log                             # Q3: Sample web server log file
-│   └── Self-Study/
-│       └── Day_01_Reading_Material.pdf                # Day 01 reading material
+│   ├── Self-Study/
+│   │   └── Day_01_Reading_Material.pdf                # Day 01 reading material
+│   └── workspace/                                     # Day 01 class exercises (ex01–ex06)
 ├── day-2/
 │   ├── Assignment/
 │   │   ├── Day_02_Assignment.pdf                      # Day 02 assignment brief
@@ -54,6 +55,11 @@ AI-COMPUTE-PLATFORMS/
 │   ├── Self-Study/
 │   │   └── Day_04_Reading_Material.pdf                # Day 04 reading material
 │   └── Day_04_Docker_Networking_Theory.pdf            # Docker Networking theory & architecture PDF
-└── pyspark-workspace/                                 # Upstream Day 01 & Day 02 class exercises
+└── day-5/
+    ├── Dockerfile                                     # Custom Spark 4.3.0 + pandas/pyarrow image
+    ├── docker-compose.yaml                            # Spark Master + Workers on spark-net
+    ├── data/                                          # orders.csv & orders_corrupt.csv
+    ├── shared/                                        # ex01_schema_inference.py
+    └── Day_05_Troubleshooting_and_Fixes.pdf           # WSL/Docker/Spark error fixes & schema output
 ```
 

@@ -13,15 +13,15 @@
 | **CPU** | 11th Gen Intel Core i3-1115G4 @ 3.00 GHz (2 Cores / 4 Threads) | Dual-core CPU — avoid running multiple heavy services simultaneously |
 | **RAM** | **15.65 GB Total** (`4.91 GB` Free at check time) | Sufficient for **one lab stack at a time** if browser/background apps are closed |
 | **GPU** | Intel UHD Graphics (`0.12 GB` reported VRAM) | Integrated GPU only (no NVIDIA CUDA) — use CPU PyTorch or Google Colab |
-| **Drive `C:`** | **33.67 GB Free** / 279.77 GB Total | **Tight** — keep heavy virtual disks, Docker images, and datasets off `C:` |
-| **Drive `D:`** | **97.94 GB Free** / 195.31 GB Total | **Recommended** — store all project files, Python venvs, Docker/WSL data, and datasets here |
+| **Drive `C:`** | **45.47 GB Free** (`234.31 GB` Used) | Improved from `33.67 GB` after pruning unused Docker images/distros |
+| **Drive `D:`** | **95.36 GB Free** (`99.95 GB` Used) | **Recommended** — stores repo, `.venv`, Spark/Hadoop files, and Day 5 data |
 
 ### Already Installed Tools
-- **Python:** `C:\Python313\python.exe` *(Note: Python 3.13 is installed; for PySpark 3.5.x compatibility, a Python 3.10/3.11 virtual environment is recommended, or use PySpark 4.0+)*
-- **Java:** `C:\Program Files\Common Files\Oracle\Java\javapath\java.exe`
+- **Python:** `C:\Python313\python.exe` + `D:\ai-compute-labs\.venv` (PySpark `4.3.0`, `uv`)
+- **Java:** `C:\Program Files\Common Files\Oracle\Java\javapath\java.exe` (Java 22)
 - **Git:** `C:\Program Files\Git\cmd\git.exe`
-- **WSL:** `C:\WINDOWS\system32\wsl.exe`
-- **Docker / kubectl:** Not installed yet
+- **WSL 2:** `Ubuntu-24.04` (default, user `conne` in `docker` group) + `docker-desktop` (`C:\Users\conne\.wslconfig` capped at `4GB` RAM / `2` CPUs / `2GB` swap)
+- **Docker:** Docker Desktop `4.103.0` / Engine `29.10.2` (`overlayfs`) — `cdac-spark:4.3.0-python3` (`2.59 GB`) & `nginx:alpine` (`103 MB`)
 
 ---
 
@@ -86,3 +86,15 @@ Install only these on **`D:\`** (plus lightweight CLIs) to cover **all 26 sessio
 6. **Cloud & Deep Learning:** Google Colab (free GPU) + AWS / GCP / Azure free-tier accounts
 
 </details>
+
+---
+
+## 5. System, Software & Storage Changelog (Days 1–5)
+
+| Date | Change / Action | Storage & Resource Impact |
+| :--- | :--- | :--- |
+| **2026-12-14** | Baseline system audit; created `D:\ai-compute-labs\.venv` with PySpark `4.3.0` | `C:` `33.67 GB` free; `D:` `97.94 GB` free |
+| **2026-12-16** | Lowered Day 02 Spark datasets (`50,000` / `20,000` rows, `local[2]`) | Prevents Windows Python worker socket resets & OOM |
+| **2026-12-17** | Created `C:\Users\conne\.wslconfig` (`memory=4GB`, `processors=2`, `swap=2GB`); installed & later uninstalled `SUSE.RancherDesktop`; installed `Docker.DockerDesktop` (`4.103.0` / Engine `29.10.2`); configured `MCP_DOCKER` (`ai_coding`) | Caps WSL2 VM to `~3.83 GiB` RAM; avoids Rancher/Docker duplication |
+| **2026-12-18** | Completed Day 03–04 Docker labs; pruned unused images (`wordpress`, `mysql:8`, `phpmyadmin`, `postgres:16-alpine`, custom builds), volumes, and build cache | Reclaimed **`2.836 GB`** (morning) + **`1.54 GB`** cache + **`~3.9 GB`** images/volumes (afternoon); kept `nginx:alpine` (`103 MB`) |
+| **2026-12-21** | Installed WSL2 `Ubuntu-24.04` (default, `conne` added to `docker` group); unregistered `rancher-desktop` & `rancher-desktop-data`; tuned `day-5/docker-compose.yaml` (`SPARK_WORKER_CORES=1`, `SPARK_WORKER_MEMORY=512m`) & built `cdac-spark:4.3.0-python3` | `C:` now **`45.47 GB` free**; `D:` **`95.36 GB` free**; active images: `cdac-spark:4.3.0-python3` (`2.59 GB`) + `nginx:alpine` (`103 MB`), build cache `2.586 GB` |
