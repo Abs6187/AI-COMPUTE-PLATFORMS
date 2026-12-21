@@ -19,6 +19,11 @@ df = (
     .cache()
 )
 
+df = df.withColumn(
+    "category",
+    F.initcap(F.trim(F.regexp_replace(F.col("category"), "!", "")))
+)
+
 result_df = (
     df.groupBy("category")
         .agg(
