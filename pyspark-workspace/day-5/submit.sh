@@ -25,6 +25,7 @@ cd /tmp/spark-work
 
 exec spark-submit \
   --master "$MASTER_URL" \
+  --packages com.mysql:mysql-connector-j:8.4.0 \
   --deploy-mode client \
   --conf "spark.driver.host=$DRIVER_HOST" \
   --conf "spark.driver.bindAddress=0.0.0.0" \
