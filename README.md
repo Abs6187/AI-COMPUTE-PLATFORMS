@@ -68,6 +68,7 @@ AI-COMPUTE-PLATFORMS/
     │   ├── transactions.sql                           # 10,000-row MySQL transactions dataset
     │   └── solutions/
     │       ├── Day_06_Assignment_Report.md            # Verified Q1–Q4 report & physical plans
+    │       ├── Day_06_Assignment_Report.pdf           # UML diagrams, outputs & troubleshooting PDF
     │       ├── q1_read_transactions.py                # Q1: Parallel JDBC read (3 partitions)
     │       ├── q2_transactions_sql.py                 # Q2: Spark SQL queries & .explain() plan
     │       ├── q3_transactions_roundtrip.py           # Q3: JDBC subquery pushdown & MySQL write
