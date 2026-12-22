@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Compute Platforms — Days 1–5 Questions &amp; Verified Solutions</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --accent: #1e40af;
+    --accent-soft: #eff6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  h1 { margin: 0; font-size: 1.35rem; font-weight: 600; }
+  .subtitle { margin: 0.2rem 0 0; font-size: 0.88rem; color: var(--muted); }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+  .tab {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.38rem 0.8rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .tab.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .search {
+    margin-left: auto;
+    padding: 0.42rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.88rem;
+    min-width: 240px;
+  }
+  main { padding: 1.25rem 1.5rem 3rem; }
+  .day-section { margin-bottom: 1.8rem; }
+  .day-header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    margin-bottom: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .day-header h2 { margin: 0; font-size: 1.1rem; }
+  .badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 0.15rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 0.9rem;
+  }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.95rem 1.1rem;
+  }
+  .q-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 0.98rem;
+    color: var(--accent);
+  }
+  .q-card p { margin: 0.35rem 0; font-size: 0.9rem; }
+  ul { margin: 0.35rem 0 0.35rem 1.2rem; padding: 0; font-size: 0.89rem; }
+  li { margin-bottom: 0.25rem; }
+  code, pre {
+    font-family: Consolas, "Courier New", monospace;
+    background: var(--bg);
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+  }
+  code { padding: 0.08rem 0.35rem; font-size: 0.84rem; }
+  pre {
+    padding: 0.6rem 0.75rem;
+    font-size: 0.8rem;
+    overflow-x: auto;
+    margin: 0.5rem 0 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    margin-top: 0.5rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+  }
+  th { background: var(--bg); }
+  .hidden { display: none !important; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+    padding: 1.5rem;
+    border-top: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  .grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+  .q-card {min-width:0;overflow-wrap:anywhere}
+  #quiz .grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,445px),1fr))}
+  .choice {display:flex;align-items:baseline;gap:.55rem;padding:.6rem;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:.92rem;margin:.4rem 0}
+  .choice:hover {border-color:var(--accent)}
+  .choice input {accent-color:var(--accent);margin:0}
+  .correct {background:#ecfdf5;color:#065f46;border-color:#6ee7b7}
+  .wrong {background:#fff1f2;color:#9f1239;border-color:#fda4af}
+  .feedback {padding:.55rem .7rem;border-radius:6px}
+  .feedback:empty {display:none}
+  .source {color:var(--muted);font-size:.8rem;display:block;margin-bottom:.5rem}
+  #score {font-weight:600;font-size:.9rem}
+  #save {font-size:.8rem;color:var(--muted)}
+  #reset {margin-left:auto}
+  @media(max-width:760px){header{position:static}header,main{padding:1rem}.search{width:100%;min-width:0}.tab{font-size:.8rem}h1{font-size:1.12rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top-row">
+      <div>
+        <h1>AI Compute Platforms — Days 1–5 Complete Q&amp;A Guide</h1>
+        <p class="subtitle">C-DAC ACTS, Pune — PGCP-AI (August 2026) | Lab solutions &amp; multiple-choice practice</p>
+      </div>
+      <span class="badge" id="visible-count">20 MCQs</span>
+    </div>
+    <div class="controls">
+      <button class="tab" id="practice">Practice MCQs (20)</button>
+      <button class="tab" id="study">Study cards (22)</button>
+      <span id="score" aria-live="polite"></span>
+      <button class="tab" id="reset">Reset quiz</button>
+      <span id="save"></span>
+    </div>
+    <div class="controls" id="days">
+      <button class="tab active" data-day="all">All Days (1–5)</button>
+      <button class="tab" data-day="1">Day 1: Spark Core</button>
+      <button class="tab" data-day="2">Day 2: Pair RDD &amp; SQL</button>
+      <button class="tab" data-day="3">Day 3: Docker &amp; Volumes</button>
+      <button class="tab" data-day="4">Day 4: Compose &amp; Builds</button>
+      <button class="tab" data-day="5">Day 5: Spark DataFrames</button>
+      <input type="search" aria-label="Search current view" id="search" class="search" placeholder="Search current view…" />
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="empty" hidden>No matches. Try another search or select All Days.</p>
+  <div id="quiz"></div>
+  <div id="notes">
+
+  <!-- ==================== DAY 1 ==================== -->
+  <section class="day-section" data-day="1">
+    <div class="day-header">
+      <h2>Day 01 — Distributed Computing &amp; Spark Core</h2>
+      <span class="badge">4 Questions</span>
+    </div>
+    <div class="grid">
+      <article class="q-card">
+        <h3>Q1: Hadoop Streaming Word Frequency in Python</h3>
+        <p><strong>Task:</strong> Implement <code>mapper.py</code> and <code>reducer.py</code> reading from <code>sys.stdin</code>, normalizing lowercase, stripping punctuation, and emitting word counts.</p>
+        <pre>Get-Content input.txt | python mapper.py | Sort-Object | python reducer.py
+# Output: and 3, spark 3, hadoop 2, mapreduce 2, streaming 2...</pre>
+      </article>
+
+      <article class="q-card">
+        <h3>Q2: Spark Setup &amp; Partition Inspection</h3>
+        <p><strong>Task:</strong> Load <code>q2_input_1000.txt</code> (1,200 lines), repartition to <code>4</code>, inspect <code>toDebugString()</code> before <code>count()</code> to verify lazy evaluation.</p>
+        <ul>
+          <li><code>getNumPartitions()</code>: <strong>4</strong></li>
+          <li><code>count()</code>: <strong>9,600</strong> total word tokens across 4 tasks in Spark UI.</li>
+        </ul>
+      </article>
+
+      <article class="q-card">
+        <h3>Q3: Log Analytics with Core RDD Transformations</h3>
+        <p><strong>Task:</strong> Parse <code>server.log</code> (10 lines) to count <code>ERROR</code>s, extract unique IPs and error codes, and save output.</p>
+        <ul>
+          <li>Total <code>ERROR</code> entries: <strong>5</strong></li>
+          <li>Unique IPs (<strong>7</strong>) &amp; Unique Error Codes (<strong>4</strong>)</li>
+          <li>Saved to <code>q3_error_output/</code> (<code>part-00000</code>, <code>part-00001</code>, <code>_SUCCESS</code>).</li>
+        </ul>
+      </article>
+
+      <article class="q-card">
+        <h3>Q4: Architectural Comparison — Lineage vs. Replication</h3>
+        <p><strong>Answer:</strong> Spark records an immutable <strong>Lineage DAG</strong> of deterministic transformations and recomputes lost partitions from ancestors without eagerly replicating RAM. Hadoop MapReduce persists every intermediate stage to disk/HDFS with <strong>3× replication</strong>, trading higher disk/network I/O for storage durability.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 2 ==================== -->
+  <section class="day-section" data-day="2">
+    <div class="day-header">
+      <h2>Day 02 — Advanced Spark Core, Cluster Deploy &amp; DataFrames</h2>
+      <span class="badge">4 Questions</span>
+    </div>
+    <div class="grid">
+      <article class="q-card">
+        <h3>Q1: <code>reduceByKey</code> vs. <code>groupByKey</code> Benchmark</h3>
+        <p><strong>Task:</strong> Compare total sales per category on <code>50,000</code> pairs (4 partitions) and inspect Spark UI Shuffle metrics.</p>
+        <table>
+          <tr><th>Method</th><th>Runtime</th><th>Shuffle Write/Read</th></tr>
+          <tr><td><code>groupByKey().mapValues(sum)</code></td><td>9.263 s</td><td>10,832 B</td></tr>
+          <tr><td><code>reduceByKey(lambda a, b: a + b)</code></td><td>9.446 s</td><td><strong>1,532 B</strong> (~7.1× less)</td></tr>
+        </table>
+      </article>
+
+      <article class="q-card">
+        <h3>Q2: Broadcast Join &amp; Accumulator Validation</h3>
+        <p><strong>Task:</strong> Enrich <code>20,000</code> transactions using <code>sc.broadcast()</code> (zero-shuffle join) and count malformed/unknown records with <code>sc.accumulator(0)</code>.</p>
+        <ul>
+          <li>Valid transactions: <strong>19,600</strong> | Invalid (Accumulator): <strong>400</strong></li>
+          <li>Total revenue: <strong>$5,651,764.00</strong></li>
+        </ul>
+      </article>
+
+      <article class="q-card">
+        <h3>Q3: RDD Persistence &amp; <code>spark-submit --py-files</code></h3>
+        <p><strong>Task:</strong> Persist filtered RDD with <code>StorageLevel.MEMORY_AND_DISK</code>, run 3 actions (<code>count()</code>, <code>take(3)</code>, <code>reduceByKey().collect()</code>), call <code>unpersist()</code>, and submit with <code>utils.py</code>.</p>
+        <pre>spark-submit --master local[*] --py-files utils.py main.py
+# Action 1 count(): 7 | unpersist() succeeded</pre>
+      </article>
+
+      <article class="q-card">
+        <h3>Q4: RDD to DataFrame &amp; Catalyst Plan</h3>
+        <p><strong>Task:</strong> Convert Pair RDD via <code>.toDF(["category", "amount"])</code>, run <code>groupBy("category").sum("amount")</code>, and inspect <code>.explain(True)</code>.</p>
+        <pre>Scan ExistingRDD -&gt; HashAggregate (partial_sum)
+  -&gt; Exchange hashpartitioning(category, 200)
+  -&gt; HashAggregate (sum)</pre>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 3 ==================== -->
+  <section class="day-section" data-day="3">
+    <div class="day-header">
+      <h2>Day 03 — Docker Architecture, CLI, MySQL &amp; Volumes</h2>
+      <span class="badge">7 Parts</span>
+    </div>
+    <div class="grid">
+      <article class="q-card">
+        <h3>Part 1: Docker Architecture &amp; Runtime Info</h3>
+        <p><strong>Verified:</strong> Client/Server <code>29.10.2</code> (<code>windows/amd64</code> CLI → <code>linux/amd64</code> WSL2 VM), <code>CPUs: 2</code>, <code>3.83 GiB</code> RAM, <code>Storage Driver: overlayfs</code>.</p>
+      </article>
+
+      <article class="q-card">
+        <h3>Part 2: Container Lifecycle (<code>nginx:alpine</code>)</h3>
+        <p><strong>Verified:</strong> Ran <code>hello-world</code> &amp; <code>myweb</code> (<code>-p 8080:80</code> → <code>HTTP 200</code>), checked <code>docker logs myweb</code>, <code>hostname -i</code> (<code>172.17.0.2</code>), tested <code>stop</code>, <code>start</code>, <code>kill</code>, <code>rm</code>.</p>
+      </article>
+
+      <article class="q-card">
+        <h3>Part 3 &amp; 4: MySQL 8 Bind Mount &amp; Persistence</h3>
+        <p><strong>Task:</strong> Create <code>cdac_ai.students</code> (3 rows), delete <code>mysql8server</code>, launch <code>mysql8server_v2</code> on the same host folder, and prove all 3 rows survive.</p>
+        <pre>docker rm mysql8server
+docker exec mysql8server_v2 mysql -e "SELECT * FROM cdac_ai.students;"
+# 1 Aarav | 2 Diya | 3 Kabir</pre>
+      </article>
+
+      <article class="q-card">
+        <h3>Part 5: Named Volumes &amp; <code>prune</code></h3>
+        <p><strong>Verified:</strong> <code>lab_notes_vol</code> shared <code>Notes</code> across two <code>--rm alpine</code> containers; <code>docker system df</code> &amp; <code>prune</code> reclaimed <code>2.836 GB</code>.</p>
+      </article>
+
+      <article class="q-card">
+        <h3>Part 6: Production PostgreSQL 16</h3>
+        <p><strong>Verified:</strong> <code>postgres:16-alpine</code> with <code>--memory=512m --cpus=1.0</code>, log rotation, and <code>pg_isready</code> healthcheck → <code>Up (healthy)</code>; created <code>model_runs</code> (<code>xgboost_v1</code>, <code>0.94</code>).</p>
+      </article>
+
+      <article class="q-card">
+        <h3>Part 7: WordPress Connected to MySQL 8</h3>
+        <p><strong>Verified:</strong> <code>wp_server</code> (<code>:8090</code>) connected to host MySQL via <code>--add-host=host.docker.internal:host-gateway</code> → redirected to <code>/wp-admin/install.php</code>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 4 ==================== -->
+  <section class="day-section" data-day="4">
+    <div class="day-header">
+      <h2>Day 04 — Docker Compose, Custom Images &amp; Docker Hub</h2>
+      <span class="badge">4 Parts</span>
+    </div>
+    <div class="grid">
+      <article class="q-card">
+        <h3>Part 1: 3-Service Compose Stack (<code>example1</code>)</h3>
+        <p><strong>Task:</strong> Run <code>mysql8</code> + <code>wordpress</code> (<code>:8080</code>) + <code>phpmyadmin</code> (<code>:1234</code>) via <code>docker-compose.yaml</code> and verify <code>wpdb</code> tables.</p>
+        <ul>
+          <li>Network: <code>example1_default</code> (service DNS <code>WORDPRESS_DB_HOST=mysql8</code>)</li>
+          <li>Verified 12 tables (<code>wp_posts</code>, <code>wp_users</code>, <code>wp_options</code>) &amp; <code>down</code> vs <code>down -v</code>.</li>
+        </ul>
+      </article>
+
+      <article class="q-card">
+        <h3>Part 2: Custom Static Website Image (<code>example2</code>)</h3>
+        <p><strong>Task:</strong> Package <code>src/index.html</code> into <code>nginx:alpine</code> via <code>Dockerfile</code> (<code>COPY</code>, <code>EXPOSE 80</code>, <code>CMD</code>) and run via <code>docker build</code> + <code>docker compose up -d --build</code>.</p>
+        <pre>docker build -t my-awesome-site:v1 .   # :8085 -&gt; HTTP 200
+docker compose up -d --build           # :80   -&gt; HTTP 200</pre>
+      </article>
+
+      <article class="q-card">
+        <h3>Part 3: Multi-Stage React Build (<code>example3</code>)</h3>
+        <p><strong>Task:</strong> Build <code>react-movie-browser</code> in Stage 1 (<code>node:alpine</code>) and copy <code>/vinod/build</code> (<code>553 kB</code>) into Stage 2 (<code>nginx:alpine</code>).</p>
+        <ul>
+          <li>Final image size: <strong>103 MB disk / 29 MB content</strong> (no Node/Git in final image)</li>
+          <li>Verified <code>docker history</code> &amp; live app at <code>http://localhost:8088</code> (<code>HTTP 200</code>).</li>
+        </ul>
+      </article>
+
+      <article class="q-card">
+        <h3>Part 4: Docker Hub, Offline <code>.tar</code> &amp; <code>buildx</code></h3>
+        <p><strong>Verified:</strong> <code>docker buildx v0.39.0</code>, <code>docker save -o my-awesome-site.tar</code> (<code>28,884,992 B</code>), <code>docker load</code>, and <code>docker tag</code> + <code>docker push</code> workflow.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 5 ==================== -->
+  <section class="day-section" data-day="5">
+    <div class="day-header">
+      <h2>Day 05 — Simple Data Analysis with PySpark</h2>
+      <span class="badge">4 Questions</span>
+    </div>
+    <div class="grid">
+      <article class="q-card">
+        <h3>Q1: 4-Node Spark Cluster Verification</h3>
+        <p><strong>Task:</strong> Start <code>spark-master</code> + 3 workers from <code>docker-compose.yaml</code> and verify 3 <code>ALIVE</code> workers at <code>http://localhost:8080</code>.</p>
+        <pre>Alive Workers: 3 (1 core, 512m each for 4 GB WSL2 cap)
+Ports: :7077 (Master RPC), :8080 (Master UI), :8081-:8083 (Workers)</pre>
+      </article>
+
+      <article class="q-card">
+        <h3>Q2: Schema Enforcement &amp; Corrupt Record Check</h3>
+        <p><strong>Task:</strong> Read <code>orders_corrupt.csv</code> with explicit <code>StructType</code> in <code>PERMISSIVE</code> mode (<code>_corrupt_record</code> + <code>.cache()</code>), print valid count &amp; corrupt row.</p>
+        <pre>Valid row count: 605 | Corrupt row count: 1
+ORD-9999 | quantity=NULL | "...,TWO,199.99,10.0,359.98,UPI,Bengaluru"</pre>
+      </article>
+
+      <article class="q-card">
+        <h3>Q3: Filtering &amp; Adding Columns</h3>
+        <p><strong>Task:</strong> Filter <code>orders.csv</code> where <code>city == "Hyderabad"</code> and <code>total_amount &gt; 100</code>, add <code>gross_amount = round(quantity * unit_price, 2)</code>, select 5 columns, show 10 rows.</p>
+        <pre>ORD-1002 | Hyderabad | Electronics | gross=139.36 | total=111.49
+ORD-1005 | Hyderabad | Books       | gross=564.04 | total=479.43</pre>
+      </article>
+
+      <article class="q-card">
+        <h3>Q4: GroupBy, Aggregation &amp; Sorting</h3>
+        <p><strong>Task:</strong> Group <code>orders.csv</code> by <code>city</code>, compute <code>order_count</code> and <code>total_revenue</code>, sort descending.</p>
+        <table>
+          <tr><th>City</th><th>Orders</th><th>Total Revenue</th></tr>
+          <tr><td>Mumbai</td><td>131</td><td><strong>82,000.83</strong></td></tr>
+          <tr><td>Chennai</td><td>129</td><td>65,204.63</td></tr>
+          <tr><td>Hyderabad</td><td>119</td><td>57,712.69</td></tr>
+          <tr><td>Delhi</td><td>120</td><td>55,437.63</td></tr>
+          <tr><td>Bengaluru</td><td>106</td><td>48,768.75</td></tr>
+        </table>
+      </article>
+    </div>
+  </section>
+
+  </div>
+</main>
+
+<footer>
+  AI Compute Platforms, Applications &amp; Trends (PGCP-AI) &middot; Repository maintained by <code>abs6187</code>
+</footer>
+
+<script>
+const questions = [
+  {
+    "id": "d1q1",
+    "day": "1",
+    "q": "Which endpoint produced both HTTP 504 errors in server.log?",
+    "opts": [
+      "/api/login",
+      "/api/orders",
+      "/api/pay",
+      "/dashboard"
+    ],
+    "key": 1,
+    "why": "Both /api/orders requests ended in ERR_DB_TIMEOUT, from different IP addresses.",
+    "source": "Day 1 · server.log"
+  },
+  {
+    "id": "d1q2",
+    "day": "1",
+    "q": "Which expression counts only lines whose severity is ERROR in the supplied log?",
+    "opts": [
+      "lines.count()",
+      "lines.map(lambda s: s.split()[2] == 'ERROR').count()",
+      "lines.filter(lambda s: s.split()[2] == 'ERROR').count()",
+      "lines.distinct().count()"
+    ],
+    "key": 2,
+    "why": "The third field is the severity. Filtering keeps five lines. Mapping to booleans would still leave ten records.",
+    "source": "Day 1 · server.log"
+  },
+  {
+    "id": "d1q3",
+    "day": "1",
+    "q": "Why does the local streaming pipeline sort mapper output before reduction?",
+    "opts": [
+      "To group identical words together",
+      "To lowercase the words",
+      "To remove repeated keys",
+      "To rank words by frequency"
+    ],
+    "key": 0,
+    "why": "The reducer totals adjacent occurrences of a key. Sorting brings each word’s records together without discarding them.",
+    "source": "Day 1 · Streaming pipeline"
+  },
+  {
+    "id": "d1q4",
+    "day": "1",
+    "q": "The input has 1,200 lines and 9,600 tokens. What is the mean number of tokens per line after repartitioning into four partitions?",
+    "opts": [
+      "2",
+      "4",
+      "32",
+      "8"
+    ],
+    "key": 3,
+    "why": "Divide 9,600 by 1,200. Repartitioning changes where records run and preserves the total.",
+    "source": "Day 1 · Partition lab"
+  },
+  {
+    "id": "d2q1",
+    "day": "2",
+    "q": "What does make_txn(250) generate in the broadcast lab?",
+    "opts": [
+      "P999 with quantity 2",
+      "P101 with quantity −2",
+      "P101 with quantity 1",
+      "P999 with quantity −2"
+    ],
+    "key": 1,
+    "why": "The multiple-of-250 check returns first. This transaction has a known product and an invalid quantity.",
+    "source": "Day 2 · q2_broadcast_accumulator.py"
+  },
+  {
+    "id": "d2q2",
+    "day": "2",
+    "q": "Of the 20,000 generated transactions, how many use P999?",
+    "opts": [
+      "80",
+      "400",
+      "320",
+      "480"
+    ],
+    "key": 2,
+    "why": "There are 400 multiples of 50 from 0 through 19,999. The 80 multiples of 250 take the negative-quantity branch instead.",
+    "source": "Day 2 · q2_broadcast_accumulator.py"
+  },
+  {
+    "id": "d2q3",
+    "day": "2",
+    "q": "What does MEMORY_AND_DISK allow when the enriched RDD cannot fit in memory?",
+    "opts": [
+      "Store uncached partitions on disk for reuse",
+      "Save a permanent database table",
+      "Write a CSV to the driver",
+      "Broadcast every transaction"
+    ],
+    "key": 0,
+    "why": "Spark can retain partitions on disk during the application. To reuse results after the application exits, write them to persistent storage.",
+    "source": "Day 2 · q2_broadcast_accumulator.py"
+  },
+  {
+    "id": "d2q4",
+    "day": "2",
+    "q": "How many rows does groupBy(\"category\").sum(\"amount\") return in the Day 2 DataFrame lab?",
+    "opts": [
+      "4",
+      "50,000",
+      "100",
+      "6"
+    ],
+    "key": 3,
+    "why": "The generator cycles through six category names. Aggregation returns one row per distinct category.",
+    "source": "Day 2 · q4_rdd_to_dataframe.py"
+  },
+  {
+    "id": "d3q1",
+    "day": "3",
+    "q": "Which command reads the existing notes in a temporary Alpine container without allowing edits to the volume?",
+    "opts": [
+      "docker run --rm alpine cat /data/notes.txt",
+      "docker run --rm -v lab_notes_vol:/data:ro alpine cat /data/notes.txt",
+      "docker volume inspect lab_notes_vol",
+      "docker run --rm -v lab_notes_vol:/tmp alpine cat /data/notes.txt"
+    ],
+    "key": 1,
+    "why": "The named volume must appear at /data for this path. The ro option makes the mount read-only.",
+    "source": "Day 3 · Assignment report"
+  },
+  {
+    "id": "d3q2",
+    "day": "3",
+    "q": "Which setting lets mysql8server_v2 find the original students table after the first container is removed?",
+    "opts": [
+      "Reuse the host port",
+      "Reuse the container name",
+      "Mount the original mysql-datafiles directory at /var/lib/mysql",
+      "Reuse only the mysql:8 image"
+    ],
+    "key": 2,
+    "why": "The host directory contains the database files. A fresh directory would give the replacement server a separate data store.",
+    "source": "Day 3 · Assignment report"
+  },
+  {
+    "id": "d3q3",
+    "day": "3",
+    "q": "What does docker volume inspect lab_notes_vol reveal?",
+    "opts": [
+      "Volume metadata including its mountpoint",
+      "The contents of notes.txt",
+      "A backup of every file",
+      "The live memory usage of Alpine"
+    ],
+    "key": 0,
+    "why": "Inspect reports where Docker manages the data. Read the file through a mounted container to check its contents.",
+    "source": "Day 3 · Assignment report"
+  },
+  {
+    "id": "d3q4",
+    "day": "3",
+    "q": "Which test demonstrates that student records survived container replacement?",
+    "opts": [
+      "Check that the image is still listed",
+      "Run docker ps before stopping MySQL",
+      "Check that port 3306 is open",
+      "Query cdac_ai.students in the replacement and compare all three rows"
+    ],
+    "key": 3,
+    "why": "A running server may have an empty database. Check the IDs and names for Aarav, Diya and Kabir.",
+    "source": "Day 3 · Assignment report"
+  },
+  {
+    "id": "d4q1",
+    "day": "4",
+    "q": "In example1, which mount stores WordPress files such as uploaded images?",
+    "opts": [
+      "mysql-datafiles:/var/lib/mysql",
+      "wp_volume:/var/www/html",
+      "wp_volume:/var/lib/mysql",
+      "mysql-datafiles:/var/www/html"
+    ],
+    "key": 1,
+    "why": "WordPress writes uploads below wp-content in its web root. MySQL stores the associated database records separately.",
+    "source": "Day 4 · example1/docker-compose.yaml"
+  },
+  {
+    "id": "d4q2",
+    "day": "4",
+    "q": "Which command removes the example1 containers and default network while keeping its named volumes?",
+    "opts": [
+      "docker compose stop",
+      "docker compose down -v",
+      "docker compose down",
+      "docker compose pause"
+    ],
+    "key": 2,
+    "why": "Plain down keeps the named volumes for the next start of the same project. Adding -v removes the project’s declared named volumes.",
+    "source": "Day 4 · example1/docker-compose.yaml"
+  },
+  {
+    "id": "d4q3",
+    "day": "4",
+    "q": "Which host should WordPress use for the database on example1_default?",
+    "opts": [
+      "mysql8",
+      "localhost",
+      "phpmyadmin",
+      "wordpress"
+    ],
+    "key": 0,
+    "why": "Compose provides DNS by service name. Inside WordPress, localhost points back to the WordPress container.",
+    "source": "Day 4 · example1/docker-compose.yaml"
+  },
+  {
+    "id": "d4q4",
+    "day": "4",
+    "q": "What moves from the Node build stage into the final Nginx image in example3?",
+    "opts": [
+      "The entire Node installation",
+      "The Git history",
+      "The npm download cache",
+      "The compiled files from /vinod/build"
+    ],
+    "key": 3,
+    "why": "The second stage copies the static build output. Nginx can serve it without the build tools.",
+    "source": "Day 4 · example3"
+  },
+  {
+    "id": "d5q1",
+    "day": "5",
+    "q": "How many distinct order_id values are in orders.csv before cleaning?",
+    "opts": [
+      "605",
+      "600",
+      "584",
+      "599"
+    ],
+    "key": 1,
+    "why": "ORD-1001 through ORD-1005 each appear twice. The five extra rows explain the difference between 605 rows and 600 IDs.",
+    "source": "Day 5 · orders.csv"
+  },
+  {
+    "id": "d5q2",
+    "day": "5",
+    "q": "If blank total_amount fields are parsed as null, what does count(total_amount) return?",
+    "opts": [
+      "605",
+      "600",
+      "584",
+      "21"
+    ],
+    "key": 2,
+    "why": "The column count skips 21 null values. A row count includes all 605 rows.",
+    "source": "Day 5 · orders.csv"
+  },
+  {
+    "id": "d5q3",
+    "day": "5",
+    "q": "How many rows match city = Hyderabad and total_amount greater than 100 before deduplication?",
+    "opts": [
+      "99",
+      "119",
+      "100",
+      "98"
+    ],
+    "key": 0,
+    "why": "Of 119 Hyderabad rows, 99 pass the strict numeric comparison. A null amount cannot satisfy it.",
+    "source": "Day 5 · orders.csv"
+  },
+  {
+    "id": "d5q4",
+    "day": "5",
+    "q": "Where should a Spark job write results so they appear in the host shared folder after container removal?",
+    "opts": [
+      "/tmp/spark-work/data/results",
+      "/opt/spark/results",
+      "/tmp/results",
+      "/tmp/spark-work/shared/results"
+    ],
+    "key": 3,
+    "why": "Compose mounts ./shared there with write access. The data mount is read-only, and the other paths are outside the shared mount.",
+    "source": "Day 5 · docker-compose.yaml"
+  }
+];
+const $ = id => document.getElementById(id);
+const storageKey = 'cdac.ai-compute.days1-5.quiz.v1';
+let state = {day:'all',mode:'practice',query:'',answers:{}};
+try {
+  const old = JSON.parse(localStorage.getItem(storageKey));
+  if (old) {
+    if (['all','1','2','3','4','5'].includes(old.day)) state.day=old.day;
+    if (old.mode==='study') state.mode='study';
+    if (typeof old.query==='string') state.query=old.query;
+    for (const {id} of questions)
+      if ([0,1,2,3].includes(old.answers?.[id])) state.answers[id]=old.answers[id];
+  }
+} catch {}
+function save(){
+  try {
+    localStorage.setItem(storageKey,JSON.stringify(state));
+    $('save').textContent='Saved in this browser';
+  } catch { $('save').textContent='Storage unavailable. Progress lasts until reload.'; }
+}
+function add(parent,tag,cls,text){
+  const el=document.createElement(tag);
+  el.className=cls;
+  el.textContent=text;
+  parent.append(el);
+  return el;
+}
+const cards=new Map();
+for (const section of $('notes').querySelectorAll('section')){
+  const day=section.dataset.day;
+  const group=add($('quiz'),'section','day-section','');
+  group.dataset.day=day;
+  group.append(section.querySelector('.day-header').cloneNode(true));
+  const grid=add(group,'div','grid','');
+  questions.filter(q=>q.day===day).forEach((q,i)=>{
+    const card=add(grid,'article','q-card','');
+    cards.set(q.id,card);
+    add(card,'small','source',q.source);
+    add(card,'h3','',(i+1)+'. '+q.q).id=q.id;
+    const choices=add(card,'div','choices','');
+    choices.setAttribute('role','radiogroup');
+    choices.setAttribute('aria-labelledby',q.id);
+    q.opts.forEach((opt,j)=>{
+      const label=add(choices,'label','choice','');
+      const input=add(label,'input','','');
+      input.type='radio'; input.name=q.id; input.value=j;
+      add(label,'span','','ABCD'[j]+'. '+opt);
+      input.onchange=()=>{state.answers[q.id]=j; grade(q); score(); save()};
+    });
+    add(card,'p','feedback','').setAttribute('aria-live','polite');
+    grade(q);
+  });
+}
+function grade(q){
+  const card=cards.get(q.id),answer=state.answers[q.id],done=answer!==undefined;
+  card.querySelectorAll('input').forEach((input,j)=>{
+    input.checked=answer===j;
+    input.parentElement.className='choice'+(!done?'':j===q.key?' correct':input.checked?' wrong':'');
+  });
+  const msg=card.querySelector('.feedback');
+  msg.className='feedback '+(!done?'':answer===q.key?'correct':'wrong');
+  msg.textContent=done?(answer===q.key?'Correct. ':'Correct answer is '+'ABCD'[q.key]+'. ')+q.why:'';
+}
+function score(){
+  const n=Object.keys(state.answers).length;
+  const right=questions.filter(q=>state.answers[q.id]===q.key).length;
+  $('score').textContent='Overall · '+n+'/'+questions.length+' answered · '+right+' correct';
+  $('reset').disabled=!n;
+}
+function select(btn,active){
+  btn.classList.toggle('active',active);
+  btn.setAttribute('aria-pressed',String(active));
+}
+function render(){
+  const practice=state.mode==='practice';
+  $('quiz').hidden=!practice; $('notes').hidden=practice;
+  $('reset').hidden=!practice;
+  select($('practice'),practice);select($('study'),!practice);
+  document.querySelectorAll('#days button').forEach(btn=>select(btn,btn.dataset.day===state.day));
+  let total=0;
+  const word=practice?'MCQ':'card';
+  for (const sec of $(practice?'quiz':'notes').querySelectorAll('section')){
+    let count=0;
+    for (const card of sec.querySelectorAll('article')){
+      card.hidden=!(state.day==='all'||state.day===sec.dataset.day) ||
+        !card.textContent.toLowerCase().includes(state.query.trim().toLowerCase());
+      if (!card.hidden) count++;
+    }
+    sec.hidden=!count;
+    sec.querySelector('.badge').textContent=count+' '+word+(count===1?'':'s');
+    total+=count;
+  }
+  $('empty').hidden=!!total;
+  $('visible-count').textContent=total+' '+word+(total===1?'':'s')+' shown';
+  score();save();
+}
+for(const mode of ['study','practice']) $(mode).onclick=()=>{state.mode=mode;render();window.scrollTo(0,0)};
+document.querySelectorAll('#days button').forEach(btn=>btn.onclick=()=>{
+  state.day=btn.dataset.day;render();window.scrollTo(0,0);
+});
+$('search').value=state.query;
+$('search').oninput=e=>{state.query=e.target.value;render()};
+$('reset').onclick=()=>{
+  if(confirm('Clear all answers across Days 1–5?')){
+    state.answers={};questions.forEach(grade);render();
+  }
+};
+render();
+</script>
+</body>
+</html>

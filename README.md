@@ -11,6 +11,7 @@ AI-COMPUTE-PLATFORMS/
 ├── .gitignore                                         # Ignores .venv, caches, __pycache__, Spark outputs
 ├── 08_AI Compute Platforms, Applications & Trends.txt # Full module syllabus (Sessions 1–26)
 ├── System_Config_and_Low_End_Software_Guide.md        # PC specs & lightweight software guide
+├── AI_Compute_Platforms_Days1_to_5_Study_Guide.html   # Interactive Days 1–5 study guide
 ├── README.md                                          # Project overview & folder structure
 ├── day-1/
 │   ├── Apache Spark Architecture Overview.png         # Spark Core architecture overview diagram
@@ -61,5 +62,19 @@ AI-COMPUTE-PLATFORMS/
     ├── data/                                          # orders.csv & orders_corrupt.csv
     ├── shared/                                        # ex01_schema_inference.py
     └── Day_05_Troubleshooting_and_Fixes.pdf           # WSL/Docker/Spark error fixes & schema output
+└── day-6/
+    ├── Assignment/
+    │   ├── Day_06_Assignment.pdf                      # Day 06 assignment brief
+    │   ├── transactions.sql                           # 10,000-row MySQL transactions dataset
+    │   └── solutions/
+    │       ├── Day_06_Assignment_Report.md            # Verified Q1–Q4 report & physical plans
+    │       ├── q1_read_transactions.py                # Q1: Parallel JDBC read (3 partitions)
+    │       ├── q2_transactions_sql.py                 # Q2: Spark SQL queries & .explain() plan
+    │       ├── q3_transactions_roundtrip.py           # Q3: JDBC subquery pushdown & MySQL write
+    │       ├── run_transactions_job.sh                # Q4: Bash workflow + MySQL verification
+    │       └── run_transactions_job.py                # Q4: Python subprocess workflow
+    ├── Self-Study/
+    │   └── Day_06_Reading_Material.pdf                # Day 06 reading material
+    └── workspace/                                     # Spark + MySQL Compose stack & class exercises
 ```
 
