@@ -1,0 +1,126 @@
+services:
+  mysql8server:
+    image: "mysql:8"
+    container_name: mysql8server
+    hostname: mysql8server
+    environment:
+      - MYSQL_ROOT_PASSWORD=Welcome#123
+      - MYSQL_DATABASE=cdac_ai
+    ports:
+      - "3306:3306"
+      - "33060:33060"
+    volumes:
+      - mysql8server_volume:/var/lib/mysql
+      - ./orders.sql:/docker-entrypoint-initdb.d/orders.sql:ro
+    networks:
+      - spark-net
+
+  spark-master:
+    build: .
+    image: cdac-spark:4.3.0-python3
+    container_name: spark-master
+    hostname: spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    environment:
+      - SPARK_MASTER_HOST=spark-master
+      - SPARK_MASTER_PORT=7077
+      - SPARK_MASTER_WEBUI_PORT=8080
+    ports:
+      - "7077:7077"
+      - "8080:8080"
+    volumes:
+      - ./data:/tmp/spark-work/data:ro
+      - ./data:/private/tmp/spark-work/data:ro
+      - ./shared:/tmp/spark-work/shared
+      - ./shared:/private/tmp/spark-work/shared
+      - "${PWD}/data:${PWD}/data:ro"
+      - "${PWD}/shared:${PWD}/shared"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - spark-net
+
+  spark-worker-1:
+    build: .
+    image: cdac-spark:4.3.0-python3
+    container_name: spark-worker-1
+    hostname: spark-worker-1
+    depends_on:
+      - spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    environment:
+      - SPARK_WORKER_CORES=2
+      - SPARK_WORKER_MEMORY=1g
+      - SPARK_WORKER_WEBUI_PORT=8081
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./data:/tmp/spark-work/data:ro
+      - ./data:/private/tmp/spark-work/data:ro
+      - ./shared:/tmp/spark-work/shared
+      - ./shared:/private/tmp/spark-work/shared
+      - "${PWD}/data:${PWD}/data:ro"
+      - "${PWD}/shared:${PWD}/shared"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - spark-net
+
+  spark-worker-2:
+    build: .
+    image: cdac-spark:4.3.0-python3
+    container_name: spark-worker-2
+    hostname: spark-worker-2
+    depends_on:
+      - spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    environment:
+      - SPARK_WORKER_CORES=2
+      - SPARK_WORKER_MEMORY=1g
+      - SPARK_WORKER_WEBUI_PORT=8082
+    ports:
+      - "8082:8082"
+    volumes:
+      - ./data:/tmp/spark-work/data:ro
+      - ./data:/private/tmp/spark-work/data:ro
+      - ./shared:/tmp/spark-work/shared
+      - ./shared:/private/tmp/spark-work/shared
+      - "${PWD}/data:${PWD}/data:ro"
+      - "${PWD}/shared:${PWD}/shared"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - spark-net
+
+  spark-worker-3:
+    build: .
+    image: cdac-spark:4.3.0-python3
+    container_name: spark-worker-3
+    hostname: spark-worker-3
+    depends_on:
+      - spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    environment:
+      - SPARK_WORKER_CORES=2
+      - SPARK_WORKER_MEMORY=1g
+      - SPARK_WORKER_WEBUI_PORT=8083
+    ports:
+      - "8083:8083"
+    volumes:
+      - ./data:/tmp/spark-work/data:ro
+      - ./data:/private/tmp/spark-work/data:ro
+      - ./shared:/tmp/spark-work/shared
+      - ./shared:/private/tmp/spark-work/shared
+      - "${PWD}/data:${PWD}/data:ro"
+      - "${PWD}/shared:${PWD}/shared"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - spark-net
+
+networks:
+  spark-net:
+    driver: bridge
+
+volumes:
+  mysql8server_volume:
