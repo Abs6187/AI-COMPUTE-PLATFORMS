@@ -6,14 +6,14 @@ from datetime import datetime, timezone
 
 
 producer = KafkaProducer(
-    bootstrap_servers=["localhost:9092", "localhost:9094", "localhost:9096"],
+    bootstrap_servers=["localhost:9092"],
     acks="all",
     value_serializer=lambda v:json.dumps(v).encode("utf-8")
 )
 
 customer_ids = ["VNDKMR", "SHMSNDR", "NVNKMR", "RMSHR", "SRJSNGH"]
 
-for order_id in range(1, 51):
+for order_id in range(1, 501):
     rec = {
         "order_id": order_id,
         "customer_id": random.choice(customer_ids),
@@ -22,7 +22,7 @@ for order_id in range(1, 51):
     }
     producer.send("new-order", value=rec)
     # time.sleep(1)
-    print(f"sending record - {rec}")
+    # print(f"sending record - {rec}")
 
 producer.flush()
 producer.close()
