@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 07 Quiz — Apache Kafka (KRaft, CLI, Producers &amp; Consumers)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+    .header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, select {
+      font-family: inherit;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    button.active-tab {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .stat-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .q-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+    code {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .option-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      transition: border-color 0.15s, background 0.15s;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #14532d;
+      font-weight: 600;
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #7f1d1d;
+    }
+    .opt-key {
+      font-weight: 700;
+      min-width: 22px;
+    }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok {
+      background: var(--success-soft);
+      border: 1px solid #bbf7d0;
+      color: #14532d;
+    }
+    .feedback.bad {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: #7f1d1d;
+    }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 10px;
+    }
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      display: none;
+    }
+    .summary-card.show { display: block; }
+    .review-item {
+      border-top: 1px solid #e2e8f0;
+      padding: 12px 0;
+    }
+    .review-item:first-child { border-top: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Day 07 Quiz — Apache Kafka (KRaft, CLI &amp; Python)</h1>
+        <p>C-DAC ACTS, Pune (PGCP-AI) | Covers KRaft, Docker Compose, Topics, Producers, Consumers &amp; <code>kafka-python-ng</code></p>
+      </div>
+      <button class="primary" id="restartBtn">Restart Quiz</button>
+    </div>
+
+    <div class="controls">
+      <div class="filter-group" id="categoryTabs">
+        <button class="active-tab" data-cat="All">All (15)</button>
+        <button data-cat="KRaft & Docker">KRaft &amp; Docker</button>
+        <button data-cat="Topics & CLI">Topics &amp; CLI</button>
+        <button data-cat="Producer & Consumer">Producer &amp; Consumer</button>
+      </div>
+      <div class="filter-group">
+        <button id="shuffleBtn">Shuffle Questions</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-box"><div class="stat-val" id="qCounter">1 / 15</div><div class="stat-lbl">Question</div></div>
+      <div class="stat-box"><div class="stat-val" id="scoreVal">0</div><div class="stat-lbl">Correct</div></div>
+      <div class="stat-box"><div class="stat-val" id="answeredVal">0</div><div class="stat-lbl">Answered</div></div>
+      <div class="stat-box"><div class="stat-val" id="accuracyVal">0%</div><div class="stat-lbl">Accuracy</div></div>
+    </div>
+
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="question-card" id="questionCard">
+      <div class="q-meta">
+        <span class="q-badge" id="qCategory">Category</span>
+        <span id="qNumberLabel">Question 1</span>
+      </div>
+      <p class="q-text" id="qText"></p>
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback" id="feedbackBox"></div>
+      <div class="nav-row">
+        <button id="prevBtn">← Previous</button>
+        <button class="primary" id="nextBtn">Next →</button>
+      </div>
+    </div>
+
+    <div class="summary-card" id="summaryCard">
+      <h2 style="margin-top:0;">Quiz Complete</h2>
+      <p id="summaryText"></p>
+      <div style="display:flex; gap:10px; margin-bottom:14px;">
+        <button class="primary" id="retryBtn">Try Again</button>
+        <button id="reviewMissedBtn">Show Missed Only</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        cat: "KRaft & Docker",
+        q: "In Apache Kafka 3.9.0 KRaft mode, which environment variable replaces Zookeeper by assigning both broker and controller roles?",
+        options: [
+          "KAFKA_ZOOKEEPER_CONNECT: broker,controller",
+          "KAFKA_PROCESS_ROLES: broker,controller",
+          "KAFKA_KRAFT_MODE: enabled",
+          "KAFKA_NODE_ROLE: master"
+        ],
+        ans: 1,
+        exp: "In KRaft mode, KAFKA_PROCESS_ROLES=broker,controller runs Kafka without Zookeeper, coordinated via KAFKA_CONTROLLER_QUORUM_VOTERS and a shared CLUSTER_ID."
+      },
+      {
+        cat: "KRaft & Docker",
+        q: "Why did we set KAFKA_HEAP_OPTS=\"-Xms256m -Xmx256m\" in day-7/workspace/docker-compose-kafka-single.yml?",
+        options: [
+          "Kafka 3.9 refuses to start above 256 MB",
+          "To cap JVM memory usage so Kafka + Kafka UI fit safely inside the 4 GB WSL2 RAM limit",
+          "To double the partition count automatically",
+          "To disable disk persistence for topics"
+        ],
+        ans: 1,
+        exp: "Kafka brokers default to a 1 GB JVM heap each. Capping heap to 256m prevents OOM kills on a low-end PC with a 4 GB WSL2 cap."
+      },
+      {
+        cat: "KRaft & Docker",
+        q: "Your friend on the same Wi-Fi cannot connect to your Kafka broker if KAFKA_ADVERTISED_LISTENERS uses localhost:9092. Why?",
+        options: [
+          "Kafka blocks external IPv4 addresses by default",
+          "Kafka returns localhost:9092 in metadata, so the friend's client tries to reconnect to their own machine",
+          "Port 9092 only supports HTTP traffic",
+          "localhost is reserved for Zookeeper"
+        ],
+        ans: 1,
+        exp: "Clients fetch broker metadata after the initial handshake and reconnect to the advertised listener. For LAN sharing, PLAINTEXT_HOST must advertise your host's Wi-Fi IP (e.g., 10.62.221.17:9092)."
+      },
+      {
+        cat: "KRaft & Docker",
+        q: "Why did connecting to 172.23.80.1:9092 time out when testing a friend's machine?",
+        options: [
+          "172.23.80.1 is an internal WSL2 vEthernet virtual adapter IP private to their own PC",
+          "Kafka does not support 172.x.x.x addresses",
+          "WSL2 only uses port 8090",
+          "Docker Compose disables TCP on bridge networks"
+        ],
+        ans: 0,
+        exp: "172.23.80.1 is a local Hyper-V/WSL virtual switch IP. Over Wi-Fi, you must use the machine's actual Wi-Fi IPv4 address (e.g., 10.62.x.x) and allow port 9092 in Windows Firewall."
+      },
+      {
+        cat: "KRaft & Docker",
+        q: "In our Day 7 single-broker Docker Compose stack, which port serves Kafka UI in the browser?",
+        options: [
+          "9092",
+          "29092",
+          "8080",
+          "8090"
+        ],
+        ans: 3,
+        exp: "docker-compose-kafka-single.yml maps 8090:8080 for provectuslabs/kafka-ui, so Kafka UI is available at http://localhost:8090."
+      },
+      {
+        cat: "Topics & CLI",
+        q: "When creating the topic new-orders with 7-day retention, what is retention.ms set to?",
+        options: [
+          "86400000",
+          "604800000",
+          "3600000",
+          "7000"
+        ],
+        ans: 1,
+        exp: "7 days * 24 hours * 60 minutes * 60 seconds * 1000 ms = 604,800,000 ms (Kafka's 7-day default)."
+      },
+      {
+        cat: "Topics & CLI",
+        q: "What happens if you try to create a topic with --replication-factor 3 on a 1-broker Kafka cluster?",
+        options: [
+          "Kafka creates 3 partitions instead",
+          "It fails with InvalidReplicationFactorException because replication factor cannot exceed the number of brokers",
+          "Kafka silently lowers it to 1",
+          "Kafka UI automatically starts 2 more brokers"
+        ],
+        ans: 1,
+        exp: "Each replica must live on a separate broker. On a 1-broker cluster, replication-factor and min.insync.replicas must both be 1."
+      },
+      {
+        cat: "Topics & CLI",
+        q: "Which flag tells kafka-console-consumer.sh to read existing messages from offset 0 instead of only new messages?",
+        options: [
+          "--earliest-offset",
+          "--from-beginning",
+          "--reset-offsets",
+          "--replay-all"
+        ],
+        ans: 1,
+        exp: "Without --from-beginning, kafka-console-consumer.sh defaults to latest and only prints messages produced after it starts."
+      },
+      {
+        cat: "Topics & CLI",
+        q: "What does --config cleanup.policy=delete do on the new-orders topic?",
+        options: [
+          "Deletes each message immediately after one consumer reads it",
+          "Deletes old log segments once retention.ms or retention.bytes is exceeded",
+          "Compacts messages by keeping only the latest value per key",
+          "Drops the topic when the broker restarts"
+        ],
+        ans: 1,
+        exp: "cleanup.policy=delete (default) removes old log segments based on time/size retention, unlike compact which retains the latest record per key."
+      },
+      {
+        cat: "Topics & CLI",
+        q: "Inside kafka-1, which bootstrap server address do CLI tools like kafka-topics.sh use to talk over the internal Docker listener?",
+        options: [
+          "kafka-1:29092",
+          "localhost:9093",
+          "kafka-ui:8080",
+          "0.0.0.0:8090"
+        ],
+        ans: 0,
+        exp: "PLAINTEXT://kafka-1:29092 is the internal Docker network listener; PLAINTEXT_HOST://localhost:9092 is for host/WSL clients."
+      },
+      {
+        cat: "Producer & Consumer",
+        q: "Why did we install kafka-python-ng instead of the original kafka-python in WSL Python 3.12.3?",
+        options: [
+          "kafka-python only works on Windows",
+          "kafka-python-ng ('Next Generation') fixes Python 3.12+ compatibility issues in the unmaintained kafka-python package",
+          "kafka-python-ng includes a built-in Kafka broker",
+          "kafka-python does not support JSON"
+        ],
+        ans: 1,
+        exp: "Original kafka-python breaks on Python 3.12+ (six.moves / asyncore removals). kafka-python-ng is a drop-in replacement keeping the same import kafka API."
+      },
+      {
+        cat: "Producer & Consumer",
+        q: "In ex01_kafka_producer_demo.py, what does future = producer.send(topic, value=order); metadata = future.get(timeout=10) achieve?",
+        options: [
+          "Reads the message back from the consumer",
+          "Blocks until the broker acknowledges the write and returns RecordMetadata (topic, partition, offset)",
+          "Commits the consumer offset",
+          "Creates the topic if missing with 10 partitions"
+        ],
+        ans: 1,
+        exp: "producer.send() is asynchronous and returns a FutureRecordMetadata. Calling .get(timeout=10) waits for broker acknowledgment and exposes partition & offset."
+      },
+      {
+        cat: "Producer & Consumer",
+        q: "In ex02_publish_bulk_records.py, why is key=order_id passed to producer.send(topic, key=order_id, value=order)?",
+        options: [
+          "Kafka rejects JSON messages without a key",
+          "Messages with the same key hash to the same partition, preserving per-key ordering",
+          "It encrypts the payload",
+          "It sets the consumer group_id"
+        ],
+        ans: 1,
+        exp: "Kafka's default partitioner hashes the message key so all records sharing a key land in the same partition in order."
+      },
+      {
+        cat: "Producer & Consumer",
+        q: "In ex03_kafka_consumer_demo.py, why did we write safe_json_deserializer instead of raw json.loads()?",
+        options: [
+          "json.loads() cannot parse integers",
+          "Because new-orders also had plain-text/CSV messages from CLI tests, so raw json.loads() would crash with JSONDecodeError",
+          "KafkaConsumer requires returning a tuple",
+          "To automatically write messages to MySQL"
+        ],
+        ans: 1,
+        exp: "A topic can contain mixed formats (e.g., CLI text 'ORD001, RMSH , 12 , 4, 0' and JSON dicts). Catching JSONDecodeError and falling back to UTF-8 text prevents consumer crashes."
+      },
+      {
+        cat: "Producer & Consumer",
+        q: "In KafkaConsumer, when does auto_offset_reset='earliest' take effect?",
+        options: [
+          "Every single time the consumer restarts, even after committing offsets",
+          "Only when no committed offset exists yet for that group_id (or the stored offset is out of range)",
+          "Only when enable_auto_commit=True is disabled",
+          "Only on topics with 3 or more partitions"
+        ],
+        ans: 1,
+        exp: "Once a consumer group commits offsets, restarts resume from the last committed offset. auto_offset_reset='earliest' applies when a brand-new group_id starts."
+      }
+    ];
+
+    let activeCat = "All";
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {}; // idx -> selectedOptionIndex
+
+    const qCounter = document.getElementById("qCounter");
+    const scoreVal = document.getElementById("scoreVal");
+    const answeredVal = document.getElementById("answeredVal");
+    const accuracyVal = document.getElementById("accuracyVal");
+    const progressFill = document.getElementById("progressFill");
+    const qCategory = document.getElementById("qCategory");
+    const qNumberLabel = document.getElementById("qNumberLabel");
+    const qText = document.getElementById("qText");
+    const optionsBox = document.getElementById("optionsBox");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const questionCard = document.getElementById("questionCard");
+    const summaryCard = document.getElementById("summaryCard");
+    const summaryText = document.getElementById("summaryText");
+    const reviewList = document.getElementById("reviewList");
+
+    function updateStats() {
+      const total = deck.length;
+      const answeredCount = Object.keys(answers).length;
+      let correctCount = 0;
+      for (const [k, v] of Object.entries(answers)) {
+        if (deck[Number(k)].ans === v) correctCount++;
+      }
+      qCounter.textContent = `${Math.min(idx + 1, total)} / ${total}`;
+      scoreVal.textContent = correctCount;
+      answeredVal.textContent = answeredCount;
+      accuracyVal.textContent = answeredCount ? `${Math.round((correctCount / answeredCount) * 100)}%` : "0%";
+      progressFill.style.width = `${(answeredCount / total) * 100}%`;
+    }
+
+    function renderQuestion() {
+      questionCard.style.display = "block";
+      summaryCard.classList.remove("show");
+
+      const q = deck[idx];
+      qCategory.textContent = q.cat;
+      qNumberLabel.textContent = `Question ${idx + 1} of ${deck.length}`;
+      qText.textContent = q.q;
+      optionsBox.innerHTML = "";
+      feedbackBox.className = "feedback";
+      feedbackBox.textContent = "";
+
+      const chosen = answers[idx];
+      const hasAnswered = chosen !== undefined;
+      const letters = ["A", "B", "C", "D"];
+
+      q.options.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="opt-key">${letters[i]}.</span><span>${optText}</span>`;
+        if (hasAnswered) {
+          btn.disabled = true;
+          if (i === q.ans) btn.classList.add("correct");
+          else if (i === chosen) btn.classList.add("wrong");
+        } else {
+          btn.addEventListener("click", () => selectOption(i));
+        }
+        optionsBox.appendChild(btn);
+      });
+
+      if (hasAnswered) {
+        const isCorrect = chosen === q.ans;
+        feedbackBox.className = `feedback show ${isCorrect ? "ok" : "bad"}`;
+        feedbackBox.textContent = (isCorrect ? "Correct! " : `Incorrect (Answer: ${letters[q.ans]}). `) + q.exp;
+      }
+
+      prevBtn.disabled = idx === 0;
+      nextBtn.textContent = idx === deck.length - 1 ? "Finish Quiz →" : "Next →";
+      updateStats();
+    }
+
+    function selectOption(optIdx) {
+      answers[idx] = optIdx;
+      renderQuestion();
+    }
+
+    function showSummary(missedOnly = false) {
+      questionCard.style.display = "none";
+      summaryCard.classList.add("show");
+      let correctCount = 0;
+      deck.forEach((q, i) => { if (answers[i] === q.ans) correctCount++; });
+      const pct = Math.round((correctCount / deck.length) * 100);
+      summaryText.textContent = `You scored ${correctCount} out of ${deck.length} (${pct}%) on ${activeCat}.`;
+
+      const letters = ["A", "B", "C", "D"];
+      reviewList.innerHTML = "";
+      deck.forEach((q, i) => {
+        const userAns = answers[i];
+        const isRight = userAns === q.ans;
+        if (missedOnly && isRight) return;
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML = `
+          <div><strong>Q${i + 1} (${q.cat}):</strong> ${q.q}</div>
+          <div style="font-size:0.88rem; margin-top:4px; color:${isRight ? "#166534" : "#991b1b"};">
+            Your answer: ${userAns !== undefined ? letters[userAns] + ". " + q.options[userAns] : "Not answered"}
+            ${!isRight ? ` | Correct: ${letters[q.ans]}. ${q.options[q.ans]}` : ""}
+          </div>
+          <div style="font-size:0.86rem; color:#475569; margin-top:2px;">${q.exp}</div>
+        `;
+        reviewList.appendChild(div);
+      });
+      if (!reviewList.innerHTML) {
+        reviewList.innerHTML = "<p style='color:#166534; font-weight:600;'>No missed questions!</p>";
+      }
+    }
+
+    function resetQuiz(shuffle = false) {
+      const base = activeCat === "All" ? QUESTIONS : QUESTIONS.filter(q => q.cat === activeCat);
+      deck = [...base];
+      if (shuffle) {
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+      }
+      idx = 0;
+      answers = {};
+      renderQuestion();
+    }
+
+    document.getElementById("categoryTabs").addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") return;
+      document.querySelectorAll("#categoryTabs button").forEach(b => b.classList.remove("active-tab"));
+      e.target.classList.add("active-tab");
+      activeCat = e.target.dataset.cat;
+      resetQuiz(false);
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => resetQuiz(true));
+    document.getElementById("restartBtn").addEventListener("click", () => resetQuiz(false));
+    document.getElementById("retryBtn").addEventListener("click", () => resetQuiz(false));
+    document.getElementById("reviewMissedBtn").addEventListener("click", () => showSummary(true));
+    prevBtn.addEventListener("click", () => { if (idx > 0) { idx--; renderQuestion(); } });
+    nextBtn.addEventListener("click", () => {
+      if (idx < deck.length - 1) { idx++; renderQuestion(); }
+      else showSummary(false);
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>

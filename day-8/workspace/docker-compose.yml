@@ -20,6 +20,7 @@ services:
       KAFKA_DEFAULT_REPLICATION_FACTOR: 1
       KAFKA_MIN_INSYNC_REPLICAS: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx256m"
     networks:
       - spark-net
 
@@ -35,6 +36,7 @@ services:
       KAFKA_CLUSTERS_0_NAME: cdac-kraft-cluster
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-1:29092
       DYNAMIC_CONFIG_ENABLED: "true"
+      JAVA_OPTS: "-Xms128m -Xmx256m"
     networks:
       - spark-net
 
@@ -54,8 +56,6 @@ services:
     volumes:
       - ./data:/tmp/spark-work/data:ro
       - ./shared:/tmp/spark-work/shared
-      - "${PWD}/data:${PWD}/data:ro"
-      - "${PWD}/shared:${PWD}/shared"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks:
@@ -70,16 +70,14 @@ services:
       - spark-master
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
     environment:
-      - SPARK_WORKER_CORES=2
-      - SPARK_WORKER_MEMORY=1g
+      - SPARK_WORKER_CORES=1
+      - SPARK_WORKER_MEMORY=512m
       - SPARK_WORKER_WEBUI_PORT=8081
     ports:
       - "8081:8081"
     volumes:
       - ./data:/tmp/spark-work/data:ro
       - ./shared:/tmp/spark-work/shared
-      - "${PWD}/data:${PWD}/data:ro"
-      - "${PWD}/shared:${PWD}/shared"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks:

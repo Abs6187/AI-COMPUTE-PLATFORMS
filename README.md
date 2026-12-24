@@ -76,6 +76,20 @@ AI-COMPUTE-PLATFORMS/
     │       └── run_transactions_job.py                # Q4: Python subprocess workflow
     ├── Self-Study/
     │   └── Day_06_Reading_Material.pdf                # Day 06 reading material
-    └── workspace/                                     # Spark + MySQL Compose stack & class exercises
+    └── workspace/                                     # Spark + MySQL Compose stack, class exercises & Day_06_Workspace_Summary_and_Notes.pdf
+└── day-7/
+    ├── Assignment/
+    │   ├── Day_07_Assignment.pdf                      # Day 07 assignment brief
+    │   └── solutions/
+    │       ├── Day_07_Assignment_Report.md            # Verified Q1–Q4 report & streaming outputs
+    │       ├── q2_producer.py                         # Q2: 3-broker acks=all JSON producer
+    │       ├── q2_consumer.py                         # Q2: sensor-group-1 consumer
+    │       ├── q3_stream_agg.py                       # Q3: Spark Structured Streaming 30s window agg
+    │       └── q4_connect.properties                  # Q4: FileStreamSourceConnector + InsertField SMT
+    ├── Self-Study/
+    │   └── Day_07_Reading_Material.pdf                # Day 07 reading material
+    └── workspace/                                     # 3-broker KRaft + Spark Compose, demos & Day_07_Kafka_Quiz.html
+└── day-8/
+    └── workspace/                                     # Day 8 Dockerfile & Compose setup
 ```
 
