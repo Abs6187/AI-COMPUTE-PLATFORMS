@@ -1,0 +1,10 @@
+product_id,product_name,category,unit_price
+101,Wireless Mouse,Electronics,450.0
+102,Mechanical Keyboard,Electronics,1200.0
+103,USB-C Hub,Electronics,650.0
+104,Designing Data-Intensive Apps,Books,750.0
+105,Spark Definitive Guide,Books,680.0
+106,Cotton Crewneck T-Shirt,Clothing,350.0
+107,Denim Jacket,Clothing,1450.0
+108,Organic Arabica Coffee,Grocery,280.0
+109,Cold-Pressed Olive Oil,Grocery,520.0

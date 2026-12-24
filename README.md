@@ -90,6 +90,11 @@ AI-COMPUTE-PLATFORMS/
     │   └── Day_07_Reading_Material.pdf                # Day 07 reading material
     └── workspace/                                     # 3-broker KRaft + Spark Compose, demos & Day_07_Kafka_Quiz.html
 └── day-8/
-    └── workspace/                                     # Day 8 Dockerfile & Compose setup
+    ├── Assignment/
+    │   ├── Day_08_Assignment.pdf                      # Day 08 assignment brief
+    │   └── solutions/                                 # Low-config Compose, SQL seed, products.csv, producer & streaming jobs
+    ├── Self-Study/
+    │   └── Day_08_Reading_Material.pdf                # Day 08 reading material
+    └── workspace/                                     # Day 8 Dockerfile, Compose, submit.sh & ex01–ex03 streaming labs
 ```
 

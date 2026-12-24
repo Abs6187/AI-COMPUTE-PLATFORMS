@@ -13,15 +13,15 @@
 | **CPU** | 11th Gen Intel Core i3-1115G4 @ 3.00 GHz (2 Cores / 4 Threads) | Dual-core CPU — avoid running multiple heavy services simultaneously |
 | **RAM** | **15.65 GB Total** (`4.91 GB` Free at check time) | Sufficient for **one lab stack at a time** if browser/background apps are closed |
 | **GPU** | Intel UHD Graphics (`0.12 GB` reported VRAM) | Integrated GPU only (no NVIDIA CUDA) — use CPU PyTorch or Google Colab |
-| **Drive `C:`** | **41.46 GB Free** (`238.31 GB` Used) | Up from `33.67 GB` after cleanup; includes WSL `Ubuntu-24.04` JDK 21 & `~/.venv` |
-| **Drive `D:`** | **95.35 GB Free** (`99.96 GB` Used) | **Recommended** — stores repo, `.venv`, Spark/Hadoop files, and Day 5–7 data |
+| **Drive `C:`** | **38.29 GB Free** (`241.48 GB` Used) | Includes WSL `Ubuntu-24.04` JDK 21, `~/.venv`, and Docker `cdac-spark-kafka:4.3.0-python3` |
+| **Drive `D:`** | **95.35 GB Free** (`99.97 GB` Used) | **Recommended** — stores repo, `.venv`, Spark/Hadoop files, and Day 5–8 data |
 
 ### Already Installed Tools
 - **Python:** `C:\Python313\python.exe` + `D:\ai-compute-labs\.venv` (PySpark `4.3.0`, `uv`) + WSL `~/.venv` (`pyspark 4.3.0`, `pandas 3.1.2`, `pyarrow 26.0.1`, `kafka-python-ng 2.2.3`)
 - **Java:** Windows Java 22 (`javapath\java.exe`) + WSL OpenJDK `21.0.13.1` (`JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64`)
 - **Git:** `C:\Program Files\Git\cmd\git.exe` + `push_all.ps1` (syncs `origin` + `abiads` via `C:\Users\conne\.git-credentials`)
 - **WSL 2:** `Ubuntu-24.04` (default, user `conne` in `docker` group) + `docker-desktop` (`C:\Users\conne\.wslconfig` capped at `4GB` RAM / `2` CPUs / `2GB` swap)
-- **Docker:** Docker Desktop `4.103.0` / Engine `29.10.2` (`overlayfs`) — `cdac-spark:4.3.0-python3`, `mysql:8`, `apache/kafka:3.9.0`, `provectuslabs/kafka-ui:latest`, `nginx:alpine` (`4.87 GB` total images; `mysql-connector-j:8.4.0` cached in `/tmp/.ivy2`)
+- **Docker:** Docker Desktop `4.103.0` / Engine `29.10.2` (`overlayfs`) — `cdac-spark-kafka:4.3.0-python3`, `cdac-spark:4.3.0-python3`, `mysql:8`, `apache/kafka:3.9.0`, `provectuslabs/kafka-ui:latest`, `nginx:alpine` (`5.27 GB` total images; `mysql-connector-j:8.4.0` & `spark-sql-kafka-0-10_2.13:4.3.0` cached in `/tmp/.ivy2`)
 
 ---
 
@@ -89,7 +89,7 @@ Install only these on **`D:\`** (plus lightweight CLIs) to cover **all 26 sessio
 
 ---
 
-## 5. System, Software & Storage Changelog (Days 1–7)
+## 5. System, Software & Storage Changelog (Days 1–8)
 
 | Date | Change / Action | Storage & Resource Impact |
 | :--- | :--- | :--- |
@@ -100,3 +100,4 @@ Install only these on **`D:\`** (plus lightweight CLIs) to cover **all 26 sessio
 | **2026-12-21** | Installed WSL2 `Ubuntu-24.04` (default, `conne` added to `docker` group), `openjdk-21-jdk-headless`, `python3-pip`, `python3-venv`, and WSL `~/.venv` (`pyspark==4.3.0`, `pandas`, `pyarrow`); unregistered `rancher-desktop` & `rancher-desktop-data`; tuned `day-5/docker-compose.yaml` (`1` core / `512m` per worker), built `cdac-spark:4.3.0-python3`, added `day-5/submit.sh` + `log4j2.properties`, verified Day 05 Q1–Q4, and added `push_all.ps1` + local Git credentials | `C:` **`43.24 GB` free** (`236.53 GB` used); `D:` **`95.36 GB` free**; active images: `cdac-spark:4.3.0-python3` (`2.59 GB`) + `nginx:alpine` (`103 MB`) |
 | **2026-12-22** | Organized `day-6/workspace/` (removed `pyspark-workspace/`, removed macOS `${PWD}` bind mounts, capped Spark workers to `1` core / `512m` RAM); pulled `mysql:8`, started `mysql8server` + `spark-master` + `spark-worker-1`, loaded `transactions.sql` (`10,000` rows), cached `mysql-connector-j:8.4.0` in `/tmp/.ivy2`, and verified Day 06 Q1–Q4 | `C:` **`43.85 GB` free** (`235.92 GB` used); `D:` **`95.35 GB` free**; Docker: `3.793 GB` images, `31.38 MB` active containers, `228.9 MB` `workspace_mysql8server_volume` |
 | **2026-12-23** | Set up `day-7/workspace/` with single-broker KRaft `docker-compose-kafka-single.yml` (`KAFKA_HEAP_OPTS="-Xms256m -Xmx256m"`, `kafka-ui` `JAVA_OPTS="-Xms128m -Xmx256m"`, replacing 3-broker `docker-compose-kafka.yml`); pulled `apache/kafka:3.9.0` & `provectuslabs/kafka-ui:latest`; created topic `new-orders` (`1` partition, `cleanup.policy=delete`, `min.insync.replicas=1`, `7d` retention); installed `kafka-python-ng==2.2.3` in WSL `~/.venv` and added `ex01_kafka_producer_demo.py` & `ex02_publish_bulk_records.py` (all containers stopped when idle) | `C:` **`41.46 GB` free** (`238.31 GB` used); `D:` **`95.35 GB` free**; Docker: `4.87 GB` total images (`5` images), `32.47 MB` stopped containers, `228.9 MB` local volumes |
+| **2026-12-24** | Pulled upstream Day 7–8 labs (`441de22`), organized into `day-7/workspace/` & `day-8/workspace/` (removed `pyspark-workspace/`); built `cdac-spark-kafka:4.3.0-python3` (`pandas`, `pyarrow`, `kafka-python-ng`); tuned `day-7/workspace/docker-compose.yml` & `day-8/workspace/docker-compose.yml` (`KAFKA_HEAP_OPTS="-Xms256m -Xmx256m"`, `JAVA_OPTS="-Xms128m -Xmx256m"`, `1` core / `512m` Spark worker, removed `${PWD}` mounts); cached `spark-sql-kafka-0-10_2.13:4.3.0` in `/tmp/.ivy2`, verified Day 07 Q1–Q4 (`sensor-events` 3×3 ISR + Spark Structured Streaming `spark.sql.shuffle.partitions=3`), and stopped idle containers | `C:` **`38.29 GB` free** (`241.48 GB` used); `D:` **`95.35 GB` free**; Docker: `5.27 GB` total images (`6` images, `500.1 MB` reclaimable), `337.9 MB` stopped containers, `228.9 MB` local volumes |
